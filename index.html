@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+    <!-- Tailwind css -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <header class="w-[80%] mx-auto mt-6">
+        <h1 class="text-3xl font-bold">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-8 mt-4">
+            <div class="p-4 rounded-md shadow-md bg-white">
+                <p>Total</p>
+                <p id="total" class="font-bold">8</p>
+            </div>
+            <div class="p-4 rounded-md shadow-md bg-white">
+                <p>Interview</p>
+                <p id="interview" class="font-bold text-red-500">0</p>
+            </div>
+            <div class="p-4 rounded-md shadow-md bg-white">
+                <p>Rejected</p>
+                <p id="rejected" class="font-bold text-green-500">0</p>
+            </div>
+        </div>
+    </header>
+
+    <hr class="w-[80%] mx-auto opacity-10 mt-6 mb-6">
+
+    <main class="w-[80%] mx-auto">
+        <div class="flex justify-between mb-5">
+            <h4 class="font-semibold text-xl mt-3 mb-2">Available Jobs</h4>
+            <p id="total_jobs" class="font-medium text-base mt-3 text-gray-500">8 <span>jobs</span></p>
+        </div>
+
+        <div>
+            <button onclick="toggleStyle('all_show_btn')" class=" bg-blue-400 px-3 py-2 rounded-md text-white gap-2" id="all_show_btn">All</button>
+            <button onclick="toggleStyle('interview_btn')" class=" bg-white px-3 py-2 rounded-md gap-2 text-gray-400" id="interview_btn">Interview</button>
+            <button onclick="toggleStyle('rejected_btn')" class=" bg-white px-3 py-2 rounded-md gap-2 text-gray-400" id="rejected_btn">Rejected</button>
+        </div>
+
+        <div id="filter_section" class="hidden">
+
+        </div>
+
+        <div id="cards">
+            <!-- Card 1 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">Mobile First Corp</h4>
+                        <p class="position font-normal text-base text-gray-500">React Native Developer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Remote
+                            •
+                            Full-time
+                            •
+                            $130,000 - $175,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Build cross-platform mobile applications using
+                        React Native. Work on products used
+                        by millions of users worldwide.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">WebFlow Agency</h4>
+                        <p class="position font-normal text-base text-gray-500">Web Designer & Developer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Los Angeles, CA
+                            •
+                            Part-time
+                            •
+                            $80,000 - $120,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Create stunning web experiences for
+                        high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">DataViz Solutions</h4>
+                        <p class="position font-normal text-base text-gray-500">Data Visualization Specialist</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Boston, MA
+                            •
+                            Full-time
+                            •
+                            $125,000 - $165,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Transform complex data into compelling
+                        visualizations. Required skills: D3.js, React, and strong analytical thinking.
+                    </p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">CloudFirst Inc</h4>
+                        <p class="position font-normal text-base text-gray-500">Backend Developer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Seattle, WA
+                            •
+                            Full-time
+                            •
+                            $140,000 - $190,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Design and maintain scalable backend systems
+                        using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">Innovation Labs</h4>
+                        <p class="position font-normal text-base text-gray-500">UI/UX Engineer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Austin, TX
+                            •
+                            Full-time
+                            •
+                            $110,000 - $150,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Create beautiful and functional user interfaces
+                        for our suite of products. Strong design skills and frontend development expertise required.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">MegaCorp Solutions</h4>
+                        <p class="position font-normal text-base text-gray-500">JavaScript Developer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">New York, NY
+                            •
+                            Full-time
+                            •
+                            $130,000 - $170,00
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Build enterprise applications with JavaScript
+                        and modern frameworks. We offer competitive compensation, health insurance, and professional
+                        development opportunities.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">StartupXYZ</h4>
+                        <p class="position font-normal text-base text-gray-500">Full Stack Engineer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">Remote
+                            •
+                            Full-time
+                            •
+                            $120,000 - $160,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">Join our fast-growing startup and work on our
+                        core platform. Experience with Node.js and React required. Great benefits and equity package
+                        included.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card flex justify-between mt-4 p-4 rounded-md bg-white">
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="company_name font-bold text-lg">TechCorp Industries</h4>
+                        <p class="position font-normal text-base text-gray-500">Senior Frontend Developer</p>
+                    </div>
+                    <div>
+                        <p class="desc font-normal text-base text-gray-500">San Francisco, CA
+                            •
+                            Full-time
+                            •
+                            $130,000 - $175,000
+                        </p>
+                    </div>
+                    <p class="status ">Not Applied</p>
+                    <p class="notes font-normal text-base text-gray-800">We are looking for an experienced Frontend
+                        Developer to build scalable web applications using React and TypeScript. You will work with a
+                        talented team on cutting-edge projects.</p>
+                    <div>
+                        <button
+                            class="card_interview_btn border border-green-500 text-green-500 px-4 py-2 rounded ">Interview</button>
+                        <button
+                            class="card_rejected_btn border border-red-500 text-red-500 px-4 py-2 rounded">Rejected</button>
+                    </div>
+                </div>
+                <div class="delete_btn text-gray-500 rounded-full"><span
+                        class="border rounded-full px-2 py-2 flex justify-center shadow-gray-500"><iconify-icon
+                            icon="boxicons:trash" width="24" height="24"></iconify-icon></span></div>
+            </div>
+        </div>
+    </main>
+    
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
